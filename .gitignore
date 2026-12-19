@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Next.js build & static export
+.next/
+out/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Testing & temporary artifacts
+coverage/
+test-results/
+playwright-report/
+qa-*.png
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# TypeScript incremental cache
+*.tsbuildinfo
+next-env.d.ts

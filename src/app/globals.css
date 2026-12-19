@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f7f5fa;
+    --fg: #160d27;
+    --surface: #ffffff;
+    --surface-elevated: #ffffff;
+    --surface-subtle: #efe9f7;
+    --surface-accent: #e9ddf8;
+    --muted: #ece5f6;
+    --muted-fg: #4b3e62;
+    --border: rgba(22, 13, 39, 0.11);
+    --border-strong: rgba(22, 13, 39, 0.22);
+    --primary: #5b20a8;
+    --primary-fg: #ffffff;
+    --primary-text: #5b20a8;
+    --accent: #ff512a;
+    --accent-fg: #160d27;
+    --accent-text: #c83210;
+    --ring: #5b20a8;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: #160d27;
+    --fg: #ffffff;
+    --surface: #1e1334;
+    --surface-elevated: #251740;
+    --surface-subtle: #1a102d;
+    --surface-accent: #2c1b4d;
+    --muted: #24163d;
+    --muted-fg: #c6b9d8;
+    --border: rgba(233, 221, 248, 0.14);
+    --border-strong: rgba(233, 221, 248, 0.28);
+    --primary: #5b20a8;
+    --primary-fg: #ffffff;
+    --primary-text: #d7c1fa;
+    --accent: #ff512a;
+    --accent-fg: #160d27;
+    --accent-text: #ff7c5c;
+    --ring: #ff512a;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+    transition:
+      background-color 0.22s ease,
+      color 0.22s ease;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: #5b20a8;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-primary-ink {
+    color: var(--primary-text);
+  }
+  .text-accent-ink {
+    color: var(--accent-text);
+  }
+  .fluid-h1 {
+    font-size: clamp(2rem, 1.35rem + 3vw, 4rem);
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+  }
+  .fluid-h2 {
+    font-size: clamp(1.65rem, 1.2rem + 2vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+  }
+  .fluid-h3 {
+    font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+    line-height: 1.25;
+    letter-spacing: -0.014em;
+  }
+  .bg-subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(233, 221, 248, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(233, 221, 248, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .light-subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(91, 32, 168, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(91, 32, 168, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
